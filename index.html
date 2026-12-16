@@ -76,7 +76,7 @@
     }
 
     .meta { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); }
-    .meta div { display: flex; align-items: center; gap: 8px; }
+    .meta div { display: flex; align-items: flex-start; gap: 8px; }
     .meta strong { color: var(--text); }
 
     /* Main Content */
@@ -90,10 +90,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
     .banner h2 { font-size: 20px; margin-bottom: 4px; }
     .banner p { color: var(--muted); font-size: 13px; }
-    .banner span { font-size: 12px; color: var(--muted); }
+    .banner span { font-size: 12px; color: var(--muted); white-space: nowrap; }
     .banner span b { color: var(--green); }
 
     /* 4 Stat Cards */
@@ -155,7 +156,7 @@
       background: #171a24;
       border: 1px solid var(--border);
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
     /* Donut + Legend */
     .lang-wrap {
@@ -167,7 +168,7 @@
       width: 112px;
       height: 112px;
       border-radius: 50%;
-      background: conic-gradient(#e34c26 0% 35%, #f1e05a 35% 60%, #4F5D95 60% 80%, #f34b7d 80% 92%, #563d7c 92% 100%);
+      background: conic-gradient(#e34c26 0% 100%);
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -210,6 +211,7 @@
       .container { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .tech-grid, .projects-grid { grid-template-columns: 1fr; }
+      .banner { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -223,22 +225,21 @@
         <p>@Arihant-130</p>
       </div>
 
-      <a class="follow-btn" href="https://github.com/Arihant-130" target="_blank">
+      <a class="follow-btn" href="https://github.com/Arihant-130" target="_blank" rel="noopener">
         Follow on GitHub
       </a>
 
       <div class="badges">
-        <span class="badge">BCA Student</span>
+        <span class="badge">BCA 1st Year</span>
         <span class="badge">Web Dev</span>
-        <span class="badge">Full-Stack</span>
-        <span class="badge">Active Builder</span>
+        <span class="badge">PHP / JS / C++</span>
       </div>
 
       <div class="meta">
-        <div>🎓 Jiwaji University · BCA</div>
-        <div>📍 Gwalior, India</div>
+        <div>🎓 <span>Shrimant Madhavrao Scindia Govt. Model Science College</span></div>
+        <div>📍 <span>Gwalior, India</span></div>
         <div id="joined">📅 Joined GitHub</div>
-        <div>👥 <strong id="followers">0</strong> followers · <strong id="following">0</strong> following</div>
+        <div>👥 <span><strong id="followers">0</strong> followers · <strong id="following">0</strong> following</span></div>
       </div>
     </aside>
 
@@ -247,7 +248,7 @@
       <div class="banner">
         <div>
           <h2>Welcome to Arihant Jain's Hub</h2>
-          <p>Explore my web projects, experiments, and coding journey</p>
+          <p>BCA student building static pages, web projects, and mini-tools</p>
         </div>
         <span>Live via <b>GitHub API</b></span>
       </div>
@@ -283,7 +284,7 @@
         </div>
         <div class="box">
           <img class="contrib-img" src="https://ghchart.rshah.org/39d353/Arihant-130" alt="Arihant-130 GitHub Contributions" />
-          <div class="box-foot">Synced directly with @Arihant-130 contribution graph</div>
+          <div class="box-foot">Synced with @Arihant-130 contribution graph</div>
         </div>
       </section>
 
@@ -296,3 +297,143 @@
           <div class="box">
             <div class="sub-lbl">Core Technologies</div>
             <div class="pills">
+              <span class="pill"><span class="dot" style="background:#e34c26"></span>HTML</span>
+              <span class="pill"><span class="dot" style="background:#563d7c"></span>CSS</span>
+              <span class="pill"><span class="dot" style="background:#f1e05a"></span>JavaScript</span>
+              <span class="pill"><span class="dot" style="background:#4F5D95"></span>PHP</span>
+              <span class="pill"><span class="dot" style="background:#00758f"></span>MySQL</span>
+              <span class="pill"><span class="dot" style="background:#f34b7d"></span>C++</span>
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="sub-lbl">Repo Languages (Live)</div>
+            <div class="lang-wrap">
+              <div class="donut" id="langDonut">
+                <div class="donut-inner" id="langCount">1 lang</div>
+              </div>
+              <div class="legend" id="langLegend">
+                <div class="legend-row">
+                  <span class="legend-left"><span class="dot" style="background:#e34c26"></span>HTML</span>
+                  <span>100%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notable Projects -->
+      <section>
+        <div class="section-head">
+          <h3>🔖 Repositories</h3>
+          <span>Auto-loaded from GitHub</span>
+        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const username = "Arihant-130";
+
+    const langColors = {
+      HTML: "#e34c26",
+      CSS: "#563d7c",
+      JavaScript: "#f1e05a",
+      PHP: "#4F5D95",
+      "C++": "#f34b7d",
+      C: "#555555",
+      Python: "#3572A5"
+    };
+
+    async function loadGitHubData() {
+      try {
+        const userRes = await fetch(`https://api.github.com/users/${username}`);
+        const user = await userRes.json();
+
+        if (user.avatar_url) document.getElementById("avatar").src = user.avatar_url;
+        if (user.name) document.getElementById("fullName").textContent = user.name;
+        document.getElementById("followers").textContent = user.followers ?? 0;
+        document.getElementById("following").textContent = user.following ?? 0;
+        document.getElementById("followerStat").textContent = user.followers ?? 0;
+        document.getElementById("repoCount").textContent = user.public_repos ?? 0;
+
+        if (user.created_at) {
+          const created = new Date(user.created_at);
+          const monthYear = created.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+          document.getElementById("joined").textContent = `📅 Joined ${monthYear}`;
+          const years = Math.max(1, new Date().getFullYear() - created.getFullYear());
+          document.getElementById("yearsActive").textContent = years;
+        }
+
+        const reposRes = await fetch(`https://api.github.com/users/${username}/repos?sort=updated`);
+        const repos = await reposRes.json();
+
+        let totalStars = 0;
+        const langCounts = {};
+        const grid = document.getElementById("projectsGrid");
+        grid.innerHTML = "";
+
+        repos.forEach(repo => {
+          totalStars += repo.stargazers_count || 0;
+          if (repo.language) {
+            langCounts[repo.language] = (langCounts[repo.language] || 0) + 1;
+          }
+
+          const card = document.createElement("a");
+          card.className = "proj-card";
+          card.href = repo.html_url;
+          card.target = "_blank";
+          card.rel = "noopener";
+          card.innerHTML = `
+            <h4>${repo.name}</h4>
+            <p>${repo.description || "GitHub repository"}</p>
+            <div class="proj-meta">
+              <span>● ${repo.language || "Markdown"}</span>
+              <span>☆ ${repo.stargazers_count || 0}</span>
+              <span>⑂ ${repo.forks_count || 0}</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        document.getElementById("starCount").textContent = totalStars;
+
+        // Build real language breakdown from public repos
+        const entries = Object.entries(langCounts);
+        if (entries.length > 0) {
+          const totalLangRepos = entries.reduce((sum, [, count]) => sum + count, 0);
+          const legend = document.getElementById("langLegend");
+          legend.innerHTML = "";
+
+          let currentPct = 0;
+          const stops = [];
+
+          entries.forEach(([lang, count]) => {
+            const pct = Math.round((count / totalLangRepos) * 100);
+            const color = langColors[lang] || "#38bdf8";
+            stops.push(`${color} ${currentPct}% ${currentPct + pct}%`);
+            currentPct += pct;
+
+            const row = document.createElement("div");
+            row.className = "legend-row";
+            row.innerHTML = `
+              <span class="legend-left"><span class="dot" style="background:${color}"></span>${lang}</span>
+              <span>${pct}%</span>
+            `;
+            legend.appendChild(row);
+          });
+
+          document.getElementById("langDonut").style.background = `conic-gradient(${stops.join(", ")})`;
+          document.getElementById("langCount").textContent = `${entries.length} ${entries.length === 1 ? "lang" : "langs"}`;
+        }
+      } catch (err) {
+        console.error("GitHub API load error:", err);
+      }
+    }
+
+    loadGitHubData();
+  </script>
+</body>
+</html>
